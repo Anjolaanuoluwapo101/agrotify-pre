@@ -3,5 +3,8 @@
   "name": "tanstack-start-app",
   "compatibility_date": "2025-09-24",
   "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "PLANTVILLAGE_API_ORIGIN": "https://llm.plantvillageplus.coop"
+  },
   "main": "src/server.ts",
 }

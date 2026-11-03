@@ -1,3 +1,5 @@
+import { DEEPSEEK_PROXY_PATH } from "@/lib/plantvillage-config";
+
 export interface SOP {
   protection: string;
   assessment: string;
@@ -6,17 +8,25 @@ export interface SOP {
   methodology: string;
 }
 
-const isDev = typeof window !== "undefined" && window.location.hostname === "localhost";
-const DEEPSEEK_API_URL = isDev
-  ? "/api/deepseek"
-  : "https://api.deepseek.com/v1/chat/completions";
+// Always go through the same-origin proxy: the Vite dev server and the production
+// Worker both inject the API key server-side, so it never reaches the browser.
+const DEEPSEEK_API_URL = DEEPSEEK_PROXY_PATH;
 
-const SOP_SECTIONS = ["PROTECTION", "ASSESSMENT", "CONTAINMENT", "PROCUREMENT", "METHODOLOGY"] as const;
+const SOP_SECTIONS = [
+  "PROTECTION",
+  "ASSESSMENT",
+  "CONTAINMENT",
+  "PROCUREMENT",
+  "METHODOLOGY",
+] as const;
 
 export function parseSOP(text: string): SOP {
   const extract = (section: string): string => {
     const escaped = section.replace(/[.*+?^${}()|[\]\\]/g, "\\$");
-    const regex = new RegExp(`\\[${escaped}\\]([\\s\\S]*?)(?=\\[${SOP_SECTIONS.map(s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$")).join("|")}\\]|$)`, "i");
+    const regex = new RegExp(
+      `\\[${escaped}\\]([\\s\\S]*?)(?=\\[${SOP_SECTIONS.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$")).join("|")}\\]|$)`,
+      "i",
+    );
     const match = text.match(regex);
     return match?.[1]?.trim() ?? "";
   };
@@ -34,16 +44,7 @@ export function sopToMarkdown(sop: SOP): string {
   return `[PROTECTION]\n${sop.protection}\n\n[ASSESSMENT]\n${sop.assessment}\n\n[CONTAINMENT]\n${sop.containment}\n\n[PROCUREMENT]\n${sop.procurement}\n\n[METHODOLOGY]\n${sop.methodology}`;
 }
 
-export async function generateSOP(
-  diagnosis: string,
-  crop: string,
-  rawAnalysis: string
-): Promise<SOP> {
-  const apiKey = import.meta.env.VITE_DEEPSEEK_API_KEY;
-  if (!apiKey) {
-    return getFallbackSOP(diagnosis, rawAnalysis);
-  }
-
+export async function generateSOP(diagnosis: string, rawAnalysis: string): Promise<SOP> {
   const systemPrompt = `You are an expert agricultural extension officer. Given a crop disease diagnosis, produce a Standard Operating Procedure (SOP) with exactly these five sections. Use the EXACT bracketed headers shown below — they are parsed by regex.
 
 [PROTECTION]
@@ -68,7 +69,6 @@ Rules:
 - Do NOT include any text before or after the five sections.`;
 
   const userPrompt = `Diagnosis: ${diagnosis}
-Crop: ${crop}
 AI Analysis: ${rawAnalysis}`;
 
   try {
@@ -76,7 +76,6 @@ AI Analysis: ${rawAnalysis}`;
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
         model: "deepseek-chat",

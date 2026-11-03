@@ -1,5 +1,5 @@
 import { PlantVillageClient, PlantVillageError } from "@/plantvillage-llm";
-import type { Crop, Disease, Prediction, Severity, SOP } from "@/types";
+import type { Disease, Prediction, Severity, SOP } from "@/types";
 import { generateSOP } from "./deepseek-service";
 
 export interface AnalysisResult {
@@ -9,18 +9,6 @@ export interface AnalysisResult {
   predictions: Prediction[];
   analysis: string;
   sop?: SOP;
-}
-
-const DISEASE_CROP: Record<string, Crop> = {
-  "Cassava Mosaic Disease": "Cassava",
-  "Fall Armyworm": "Maize",
-  "Tomato Leaf Miner": "Tomato",
-  "Potassium Deficiency": "Tomato",
-  "Northern Leaf Blight": "Maize",
-};
-
-function detectCrop(diagnosis: Disease): Crop {
-  return DISEASE_CROP[diagnosis] ?? "Maize";
 }
 
 const ALL_DISEASES: Disease[] = [
@@ -63,8 +51,7 @@ class PlantVillageService {
 
     const result = parseResponse(text);
 
-    const crop = detectCrop(result.diagnosis);
-    const sop = await generateSOP(result.diagnosis, crop, text);
+    const sop = await generateSOP(result.diagnosis, text);
 
     return { ...result, sop };
   }

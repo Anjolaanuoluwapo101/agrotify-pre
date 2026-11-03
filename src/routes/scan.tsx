@@ -24,18 +24,6 @@ export const Route = createFileRoute("/scan")({
   head: () => ({ meta: [{ title: "Scan · Agrotify" }] }),
 });
 
-const DISEASE_CROP: Record<string, Crop> = {
-  "Cassava Mosaic Disease": "Cassava",
-  "Fall Armyworm": "Maize",
-  "Tomato Leaf Miner": "Tomato",
-  "Potassium Deficiency": "Tomato",
-  "Northern Leaf Blight": "Maize",
-};
-
-function detectCrop(diagnosis: Disease): Crop {
-  return DISEASE_CROP[diagnosis] ?? "Maize";
-}
-
 type Phase = "idle" | "uploading" | "preprocessing" | "inferring" | "scoring" | "formulating" | "done";
 
 const PHASES: { key: Phase; label: string }[] = [
@@ -95,12 +83,13 @@ function ScanPage() {
         : undefined;
       const imageUrl = storedUrl ?? undefined;
       const scanStatus: ScanStatus = analysis.confidence >= 0.7 ? "diagnosed" : "needs_review";
-      const crop = detectCrop(analysis.diagnosis);
+      const lower = analysis.analysis.toLowerCase();
+      const crop: Crop = (["Cassava", "Maize", "Tomato", "Rice", "Yam"] as const).find((c) => lower.includes(c.toLowerCase())) ?? "Cassava";
 
       setProgress(90);
 
       setPhase("formulating");
-      const sop = await generateSOP(analysis.diagnosis, crop, analysis.analysis);
+      const sop = await generateSOP(analysis.diagnosis, analysis.analysis);
       setProgress(100);
 
       const scan: Scan = {

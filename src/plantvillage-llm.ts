@@ -1,6 +1,10 @@
 /**
  * PlantVillage LLM API Client — TypeScript (Browser)
- * Base URL: https://llm.plantvillage.psu.edu:8080/api/v2
+ * Base URL: https://llm.plantvillageplus.coop/api/v2
+ *
+ * The app routes requests through its own same-origin `/api/v2` proxy (Vite dev
+ * server in development, Cloudflare Worker in production) to avoid browser CORS
+ * restrictions and keep upstream credentials server-side.
  *
  * @example
  * import { PlantVillageClient } from "./plantvillage-llm.ts";
@@ -10,12 +14,17 @@
  * const answer = await client.ask(sessionId, "How do I treat late blight?");
  */
 
+import {
+  DEFAULT_PLANTVILLAGE_API_ORIGIN,
+  PLANTVILLAGE_API_PATH_PREFIX,
+} from "@/lib/plantvillage-config";
+
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
 
 export interface ClientOptions {
-  /** Override the API base URL. Default: https://llm.plantvillage.psu.edu:8080/api/v2 */
+  /** Override the API base URL. Default: https://llm.plantvillageplus.coop/api/v2 */
   baseUrl?: string;
   /** Fetch credentials mode. Default: "include" (required for cookie-based auth) */
   credentials?: RequestCredentials;
@@ -126,7 +135,7 @@ async function readSSEStream(body: ReadableStream<Uint8Array>, onChunk: OnChunk)
 // Client
 // ---------------------------------------------------------------------------
 
-const DEFAULT_BASE_URL = "https://llm.plantvillage.psu.edu:8080/api/v2";
+const DEFAULT_BASE_URL = `${DEFAULT_PLANTVILLAGE_API_ORIGIN}${PLANTVILLAGE_API_PATH_PREFIX}`;
 
 export class PlantVillageClient {
   private readonly baseUrl: string;
@@ -144,7 +153,7 @@ export class PlantVillageClient {
   private async _get(
     path: string,
     params: Record<string, string> = {},
-    extraHeaders: Record<string, string> = {}
+    extraHeaders: Record<string, string> = {},
   ): Promise<Response> {
     const url = new URL(`${this.baseUrl}${path}`);
     for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
@@ -167,7 +176,7 @@ export class PlantVillageClient {
     path: string,
     params: Record<string, string> = {},
     jsonBody: unknown = null,
-    extraHeaders: Record<string, string> = {}
+    extraHeaders: Record<string, string> = {},
   ): Promise<Response> {
     const url = new URL(`${this.baseUrl}${path}`);
     for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
@@ -212,7 +221,7 @@ export class PlantVillageClient {
       throw new PlantVillageError(
         "createSession: could not parse session_id from response",
         0,
-        JSON.stringify(data)
+        JSON.stringify(data),
       );
     }
 
@@ -244,7 +253,7 @@ export class PlantVillageClient {
     sessionId: string,
     question: string,
     options: AskOptions = {},
-    onChunk: OnChunk
+    onChunk: OnChunk,
   ): Promise<void> {
     const { responseLength = "medium", file } = options;
 
@@ -341,7 +350,7 @@ export class PlantVillageClient {
       throw new PlantVillageError(
         "getImageUrl: could not parse URL from response",
         0,
-        JSON.stringify(data)
+        JSON.stringify(data),
       );
     }
 

@@ -75,6 +75,24 @@ export interface SOP {
   methodology: string;
 }
 
+export interface MarketplaceListing {
+  id: string;
+  title: string;
+  description: string;
+  category: "seed" | "fertilizer" | "pesticide" | "tool" | "equipment";
+  price: number;
+  currency: "NGN";
+  imageColor: string;
+  vendor: string;
+  region: string;
+  rating: number;
+  crop?: Crop;
+  inStock: boolean;
+  featured: boolean;
+  unit: string;
+  createdAt: string;
+}
+
 export interface RegionStat {
   region: string;
   cases: number;

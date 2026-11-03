@@ -9,42 +9,23 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TreatmentsRouteImport } from './routes/treatments'
-import { Route as ScanRouteImport } from './routes/scan'
-import { Route as QueueRouteImport } from './routes/queue'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as AlertsRouteImport } from './routes/alerts'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ExpertDashboardRouteImport } from './routes/expert.dashboard'
-import { Route as AdminHeatmapRouteImport } from './routes/admin.heatmap'
-import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
+import { Route as AlertsRouteImport } from './routes/alerts'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as QueueRouteImport } from './routes/queue'
+import { Route as ScanRouteImport } from './routes/scan'
+import { Route as TreatmentsRouteImport } from './routes/treatments'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
+import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
+import { Route as AdminHeatmapRouteImport } from './routes/admin.heatmap'
+import { Route as ExpertDashboardRouteImport } from './routes/expert.dashboard'
 import { Route as ExpertReviewIdRouteImport } from './routes/expert.review.$id'
 
-const TreatmentsRoute = TreatmentsRouteImport.update({
-  id: '/treatments',
-  path: '/treatments',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ScanRoute = ScanRouteImport.update({
-  id: '/scan',
-  path: '/scan',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const QueueRoute = QueueRouteImport.update({
-  id: '/queue',
-  path: '/queue',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AlertsRoute = AlertsRouteImport.update({
@@ -52,19 +33,39 @@ const AlertsRoute = AlertsRouteImport.update({
   path: '/alerts',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ExpertDashboardRoute = ExpertDashboardRouteImport.update({
-  id: '/expert/dashboard',
-  path: '/expert/dashboard',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminHeatmapRoute = AdminHeatmapRouteImport.update({
-  id: '/admin/heatmap',
-  path: '/admin/heatmap',
+const MarketplaceRoute = MarketplaceRouteImport.update({
+  id: '/marketplace',
+  path: '/marketplace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QueueRoute = QueueRouteImport.update({
+  id: '/queue',
+  path: '/queue',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScanRoute = ScanRouteImport.update({
+  id: '/scan',
+  path: '/scan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TreatmentsRoute = TreatmentsRouteImport.update({
+  id: '/treatments',
+  path: '/treatments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
+  id: '/admin/analytics',
+  path: '/admin/analytics',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminDashboardRoute = AdminDashboardRouteImport.update({
@@ -72,9 +73,14 @@ const AdminDashboardRoute = AdminDashboardRouteImport.update({
   path: '/admin/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
-  id: '/admin/analytics',
-  path: '/admin/analytics',
+const AdminHeatmapRoute = AdminHeatmapRouteImport.update({
+  id: '/admin/heatmap',
+  path: '/admin/heatmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpertDashboardRoute = ExpertDashboardRouteImport.update({
+  id: '/expert/dashboard',
+  path: '/expert/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExpertReviewIdRoute = ExpertReviewIdRouteImport.update({
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/alerts': typeof AlertsRoute
   '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
+  '/marketplace': typeof MarketplaceRoute
   '/queue': typeof QueueRoute
   '/scan': typeof ScanRoute
   '/treatments': typeof TreatmentsRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/alerts': typeof AlertsRoute
   '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
+  '/marketplace': typeof MarketplaceRoute
   '/queue': typeof QueueRoute
   '/scan': typeof ScanRoute
   '/treatments': typeof TreatmentsRoute
@@ -117,6 +125,7 @@ export interface FileRoutesById {
   '/alerts': typeof AlertsRoute
   '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
+  '/marketplace': typeof MarketplaceRoute
   '/queue': typeof QueueRoute
   '/scan': typeof ScanRoute
   '/treatments': typeof TreatmentsRoute
@@ -133,6 +142,7 @@ export interface FileRouteTypes {
     | '/alerts'
     | '/dashboard'
     | '/login'
+    | '/marketplace'
     | '/queue'
     | '/scan'
     | '/treatments'
@@ -147,6 +157,7 @@ export interface FileRouteTypes {
     | '/alerts'
     | '/dashboard'
     | '/login'
+    | '/marketplace'
     | '/queue'
     | '/scan'
     | '/treatments'
@@ -161,6 +172,7 @@ export interface FileRouteTypes {
     | '/alerts'
     | '/dashboard'
     | '/login'
+    | '/marketplace'
     | '/queue'
     | '/scan'
     | '/treatments'
@@ -176,6 +188,7 @@ export interface RootRouteChildren {
   AlertsRoute: typeof AlertsRoute
   DashboardRoute: typeof DashboardRoute
   LoginRoute: typeof LoginRoute
+  MarketplaceRoute: typeof MarketplaceRoute
   QueueRoute: typeof QueueRoute
   ScanRoute: typeof ScanRoute
   TreatmentsRoute: typeof TreatmentsRoute
@@ -188,39 +201,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/treatments': {
-      id: '/treatments'
-      path: '/treatments'
-      fullPath: '/treatments'
-      preLoaderRoute: typeof TreatmentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/scan': {
-      id: '/scan'
-      path: '/scan'
-      fullPath: '/scan'
-      preLoaderRoute: typeof ScanRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/queue': {
-      id: '/queue'
-      path: '/queue'
-      fullPath: '/queue'
-      preLoaderRoute: typeof QueueRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/alerts': {
@@ -230,25 +215,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AlertsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/expert/dashboard': {
-      id: '/expert/dashboard'
-      path: '/expert/dashboard'
-      fullPath: '/expert/dashboard'
-      preLoaderRoute: typeof ExpertDashboardRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/heatmap': {
-      id: '/admin/heatmap'
-      path: '/admin/heatmap'
-      fullPath: '/admin/heatmap'
-      preLoaderRoute: typeof AdminHeatmapRouteImport
+    '/marketplace': {
+      id: '/marketplace'
+      path: '/marketplace'
+      fullPath: '/marketplace'
+      preLoaderRoute: typeof MarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/queue': {
+      id: '/queue'
+      path: '/queue'
+      fullPath: '/queue'
+      preLoaderRoute: typeof QueueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scan': {
+      id: '/scan'
+      path: '/scan'
+      fullPath: '/scan'
+      preLoaderRoute: typeof ScanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/treatments': {
+      id: '/treatments'
+      path: '/treatments'
+      fullPath: '/treatments'
+      preLoaderRoute: typeof TreatmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/analytics': {
+      id: '/admin/analytics'
+      path: '/admin/analytics'
+      fullPath: '/admin/analytics'
+      preLoaderRoute: typeof AdminAnalyticsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/dashboard': {
@@ -258,11 +271,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminDashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/analytics': {
-      id: '/admin/analytics'
-      path: '/admin/analytics'
-      fullPath: '/admin/analytics'
-      preLoaderRoute: typeof AdminAnalyticsRouteImport
+    '/admin/heatmap': {
+      id: '/admin/heatmap'
+      path: '/admin/heatmap'
+      fullPath: '/admin/heatmap'
+      preLoaderRoute: typeof AdminHeatmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/expert/dashboard': {
+      id: '/expert/dashboard'
+      path: '/expert/dashboard'
+      fullPath: '/expert/dashboard'
+      preLoaderRoute: typeof ExpertDashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/expert/review/$id': {
@@ -280,6 +300,7 @@ const rootRouteChildren: RootRouteChildren = {
   AlertsRoute: AlertsRoute,
   DashboardRoute: DashboardRoute,
   LoginRoute: LoginRoute,
+  MarketplaceRoute: MarketplaceRoute,
   QueueRoute: QueueRoute,
   ScanRoute: ScanRoute,
   TreatmentsRoute: TreatmentsRoute,
