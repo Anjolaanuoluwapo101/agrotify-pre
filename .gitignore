@@ -36,3 +36,9 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+
+# AI assistant config and prompts (keep local)
+/.config/opencode
+/opencode
+/replication-prompt.txt
+/project-scaffold.md
